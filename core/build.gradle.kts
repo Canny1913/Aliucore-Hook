@@ -22,7 +22,7 @@ plugins {
 
 dependencies {
     @Suppress("NewerVersionAvailable")
-    implementation("com.aliucord.lsplant:lsplant:6.4-aliucord.4")
+    implementation("io.github.canny1913.lsplant:lsplant:6.4-aliucord.5")
     implementation("io.github.vvb2060.ndk:dobby:1.2")
 
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
@@ -122,7 +122,7 @@ afterEvaluate {
     publishing {
         publications {
             register(project.name, MavenPublication::class.java) {
-                group = "com.aliucord"
+                group = "io.github.canny1913"
                 artifactId = "Aliuhook"
                 version = "1.1.4"
 
@@ -130,10 +130,10 @@ afterEvaluate {
             }
 
             repositories {
-                val username = System.getenv("MAVEN_USERNAME")
-                val password = System.getenv("MAVEN_PASSWORD")
-                val releaseUsername = System.getenv("MAVEN_RELEASE_USERNAME")
-                val releasePassword = System.getenv("MAVEN_RELEASE_PASSWORD")
+                val username = System.getenv("MAVEN_USERNAME")?.takeIf(String::isNotEmpty)
+                val password = System.getenv("MAVEN_PASSWORD")?.takeIf(String::isNotEmpty)
+                val releaseUsername = System.getenv("MAVEN_RELEASE_USERNAME")?.takeIf(String::isNotEmpty)
+                val releasePassword = System.getenv("MAVEN_RELEASE_PASSWORD")?.takeIf(String::isNotEmpty)
 
                 if (releaseUsername != null && releasePassword != null) {
                     maven {
